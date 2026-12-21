@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: amazon
+    description: Amazon Seller Central reports — All Orders report and the settlement fee detail.
+    schema: raw_amazon
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+    tables:
+      - name: orders
+        columns:
+          - name: amazon-order-id
+            quote: true
+            data_tests: [not_null]
+      - name: fees

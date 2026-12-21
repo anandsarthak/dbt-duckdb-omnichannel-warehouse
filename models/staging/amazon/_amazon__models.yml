@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: stg_amazon__orders
+    description: Amazon orders, one row per order (single ASIN per order in this account).
+    columns:
+      - name: amazon_order_id
+        data_tests: [unique, not_null]
+      - name: sku
+        description: Seller SKU mapped from ASIN via seed_asin_sku_map. Every ASIN must map.
+        data_tests: [not_null]
+  - name: stg_amazon__fees
+    columns:
+      - name: amazon_order_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_amazon__orders'), field: amazon_order_id}}
+      - name: fba_fee
+        data_tests: [non_negative]

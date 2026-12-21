@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: gsheets
+    description: Finance-maintained Google Sheets (product catalog and landed unit costs).
+    schema: raw_gsheets
+    tables:
+      - name: product_catalog
+      - name: unit_costs

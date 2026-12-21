@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: shipstation
+    description: 3PL shipment export (postage + pick & pack fee per Shopify order).
+    schema: raw_shipstation
+    loaded_at_field: _loaded_at
+    tables:
+      - name: shipments

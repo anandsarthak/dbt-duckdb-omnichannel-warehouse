@@ -1,0 +1,42 @@
+name: vela_home
+version: "1.0.0"
+config-version: 2
+profile: vela_home
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  reporting_timezone: "America/New_York"
+  shopify_card_fee_pct: 0.029      # Shopify Payments: 2.9% + $0.30 per order
+  shopify_card_fee_fixed: 0.30
+
+models:
+  vela_home:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      core:
+        +schema: core
+      finance:
+        +schema: finance
+
+seeds:
+  vela_home:
+    +schema: reference
+    seed_fx_rates:
+      +column_types: {rate_date: date, currency: varchar, usd_per_unit: double}
+    seed_asin_sku_map:
+      +column_types: {asin: varchar, seller_sku: varchar}
+
+flags:
+  send_anonymous_usage_stats: false

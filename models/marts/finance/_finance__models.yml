@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: fct_daily_channel_pnl
+    description: Daily contribution-margin P&L by channel (excludes wholesale). Feeds the finance dashboard.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ['order_date', 'channel']}
+    columns:
+      - name: contribution_margin_pct
+        data_tests:
+          - within_range: {arguments: {min_value: -1, max_value: 1}}
+  - name: mart_product_channel_profitability
+    description: Full-year contribution margin by SKU and channel — answers "what should we stop selling where?"
+    data_tests:
+      - unique_combination:
+          arguments: {columns: ['sku', 'channel']}

@@ -1,0 +1,53 @@
+version: 2
+models:
+  - name: fct_order_lines
+    description: >
+      Unified sales fact for Shopify DTC and Amazon at order-line grain, in USD. Order-level amounts
+      (shipping, refunds, card fees) are allocated to lines by share of net revenue. COGS uses the unit cost
+      valid on the order date.
+    config:
+      contract: {enforced: false}
+    columns:
+      - name: order_line_key
+        description: Surrogate key (channel + source line id).
+        data_tests: [unique, not_null]
+      - name: channel
+        data_tests:
+          - accepted_values: {arguments: {values: ['Shopify DTC', 'Amazon']}}
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_products'), field: product_key}}
+      - name: date_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_dates'), field: date_key}}
+      - name: customer_key
+        description: Null for Amazon (buyer identity not shared).
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_customers'), field: customer_key}}
+      - name: cogs_usd
+        description: Quantity × landed unit cost on the order date. Null would mean a missing cost — tested.
+        data_tests: [not_null, non_negative]
+      - name: fx_rate
+        data_tests:
+          - not_null
+          - within_range: {arguments: {min_value: 0.6, max_value: 1.0}}
+      - name: net_revenue_usd
+        data_tests: [non_negative]
+  - name: dim_products
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: sku
+        data_tests: [unique]
+  - name: dim_customers
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: lifetime_orders
+        data_tests:
+          - within_range: {arguments: {min_value: 1, max_value: 500}}
+  - name: dim_dates
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]

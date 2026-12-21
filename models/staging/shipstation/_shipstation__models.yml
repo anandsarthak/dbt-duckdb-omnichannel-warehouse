@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_shipstation__shipments
+    columns:
+      - name: shipment_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - unique
+          - relationships: {arguments: {to: ref('stg_shopify__orders'), field: order_id}}
+      - name: fulfillment_cost_usd
+        data_tests: [non_negative]

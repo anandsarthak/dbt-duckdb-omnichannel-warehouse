@@ -1,0 +1,16 @@
+vela_home:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      threads: 4
+      settings:
+        TimeZone: UTC
+    # prod example (MotherDuck) — same models run unchanged in the cloud
+    prod:
+      type: duckdb
+      path: "md:vela_home"
+      threads: 8
+      settings:
+        TimeZone: UTC
