@@ -1,5 +1,7 @@
 # dbt + DuckDB Data Warehouse for Shopify & Amazon Profitability
 
+By **Sarthak Anand**
+
 > **Sample project with synthetic data.** Vela Home is a fictional brand; Shopify, Amazon, ShipStation and Sheets data are generated.
 
 - **dbt docs and lineage (live):** https://anandsarthak.github.io/dbt-duckdb-omnichannel-warehouse/
@@ -51,3 +53,7 @@ To move to the cloud, switch the `prod` target in `profiles.yml` to MotherDuck (
 Snowflake/BigQuery — models use standard SQL apart from `qualify` and `timezone()`).
 
 Full write-up: [Case_Study.pdf](Case_Study.pdf).
+
+## Copyright
+
+© 2026 Sarthak Anand. All rights reserved. Published for viewing only: please do not copy, reuse or present any part of it as your own. See [LICENSE](LICENSE).
